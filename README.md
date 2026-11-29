@@ -6,7 +6,7 @@ For each concept: solve the **learn** problem first, then the practice problems 
 Solutions live in `src/P<id>.java`. Each one is submitted to Codeforces first; once Accepted,
 its submission log is added at the top of the file and it is pushed here.
 
-## Progress: 5/71
+## Progress: 6/71
 
 ### 1. Input, loops & simple conditions (1/4)
 _Read numbers, loop, count what matches a condition._
@@ -80,11 +80,11 @@ _Make the locally best choice; usually after sorting._
 - [ ] practice — [16B Burglar and Matches](https://codeforces.com/problemset/problem/16/B) `900`
 - [ ] practice — [1334B Middle Class](https://codeforces.com/problemset/problem/1334/B) `1100`
 
-### 10. Prefix / running max-min (0/3)
+### 10. Prefix / running max-min (1/3)
 _Track the best value seen so far in one pass._
 
 - [ ] 📘 learn — [702A Maximum Increase](https://codeforces.com/problemset/problem/702/A) `800`
-- [ ] practice — [1326B Maximums](https://codeforces.com/problemset/problem/1326/B) `900`
+- [x] practice — [1326B Maximums](https://codeforces.com/problemset/problem/1326/B) `900`
 - [ ] practice — [1213B Bad Prices](https://codeforces.com/problemset/problem/1213/B) `1100`
 
 ### 11. Parity & constructing an answer (1/4)
