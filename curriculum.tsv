@@ -1,0 +1,72 @@
+concept	role	id	rating	name
+1. Input, loops & simple conditions|Read numbers, loop, count what matches a condition.	learn	231A	800	Team
+1. Input, loops & simple conditions|Read numbers, loop, count what matches a condition.	practice	4A	800	Watermelon
+1. Input, loops & simple conditions|Read numbers, loop, count what matches a condition.	practice	158A	800	Next Round
+1. Input, loops & simple conditions|Read numbers, loop, count what matches a condition.	practice	116A	800	Tram
+2. Strings: characters & case|charAt, length, toUpperCase/toLowerCase, building strings.	learn	71A	800	Way Too Long Words
+2. Strings: characters & case|charAt, length, toUpperCase/toLowerCase, building strings.	practice	281A	800	Word Capitalization
+2. Strings: characters & case|charAt, length, toUpperCase/toLowerCase, building strings.	practice	112A	800	Petya and Strings
+2. Strings: characters & case|charAt, length, toUpperCase/toLowerCase, building strings.	practice	59A	800	Word
+3. Distinct elements with a Set|HashSet / boolean[26] to count unique values.	learn	236A	800	Boy or Girl
+3. Distinct elements with a Set|HashSet / boolean[26] to count unique values.	practice	228A	800	Is your horseshoe on the other hoof?
+3. Distinct elements with a Set|HashSet / boolean[26] to count unique values.	practice	520A	800	Pangram
+3. Distinct elements with a Set|HashSet / boolean[26] to count unique values.	practice	443A	800	Anton and Letters
+4. Simulation with a running variable|Walk through the input updating a counter or state.	learn	282A	800	Bit++
+4. Simulation with a running variable|Walk through the input updating a counter or state.	practice	266A	800	Stones on the Table
+4. Simulation with a running variable|Walk through the input updating a counter or state.	practice	677A	800	Vanya and Fence
+4. Simulation with a running variable|Walk through the input updating a counter or state.	practice	1141B	900	Maximal Continuous Rest
+5. 2D grids & matrices|Read a grid as Strings, use (row, col) positions.	learn	263A	800	Beautiful Matrix
+5. 2D grids & matrices|Read a grid as Strings, use (row, col) positions.	practice	181A	800	Series of Crimes
+5. 2D grids & matrices|Read a grid as Strings, use (row, col) positions.	practice	177A1	800	Good Matrix Elements
+5. 2D grids & matrices|Read a grid as Strings, use (row, col) positions.	practice	510A	800	Fox And Snake
+6. Math formulas & ceiling division|Replace loops with a formula; ceil(a/b) = (a+b-1)/b.	learn	50A	800	Domino piling
+6. Math formulas & ceiling division|Replace loops with a formula; ceil(a/b) = (a+b-1)/b.	practice	617A	800	Elephant
+6. Math formulas & ceiling division|Replace loops with a formula; ceil(a/b) = (a+b-1)/b.	practice	546A	800	Soldier and Bananas
+6. Math formulas & ceiling division|Replace loops with a formula; ceil(a/b) = (a+b-1)/b.	practice	1296B	900	Food Buying
+7. Brute force over a small range|When limits are small, try every possibility.	learn	214A	800	System of Equations
+7. Brute force over a small range|When limits are small, try every possibility.	practice	47A	800	Triangular numbers
+7. Brute force over a small range|When limits are small, try every possibility.	practice	80A	800	Panoramix's Prediction
+7. Brute force over a small range|When limits are small, try every possibility.	practice	893B	1000	Beautiful Divisors
+8. Sorting|Arrays.sort, then compare neighbours or take from the ends.	learn	339A	800	Helpful Maths
+8. Sorting|Arrays.sort, then compare neighbours or take from the ends.	practice	1399A	800	Remove Smallest
+8. Sorting|Arrays.sort, then compare neighbours or take from the ends.	practice	1360B	800	Honest Coach
+8. Sorting|Arrays.sort, then compare neighbours or take from the ends.	practice	991B	900	Getting an A
+9. Greedy|Make the locally best choice; usually after sorting.	learn	158B	1100	Taxi
+9. Greedy|Make the locally best choice; usually after sorting.	practice	34B	900	Sale
+9. Greedy|Make the locally best choice; usually after sorting.	practice	16B	900	Burglar and Matches
+9. Greedy|Make the locally best choice; usually after sorting.	practice	1334B	1100	Middle Class
+10. Prefix / running max-min|Track the best value seen so far in one pass.	learn	702A	800	Maximum Increase
+10. Prefix / running max-min|Track the best value seen so far in one pass.	practice	1326B	900	Maximums
+10. Prefix / running max-min|Track the best value seen so far in one pass.	practice	1213B	1100	Bad Prices
+11. Parity & constructing an answer|Use odd/even reasoning to build a valid output.	learn	233A	800	Perfect Permutation
+11. Parity & constructing an answer|Use odd/even reasoning to build a valid output.	practice	1343B	800	Balanced Array
+11. Parity & constructing an answer|Use odd/even reasoning to build a valid output.	practice	1367B	800	Even Array
+11. Parity & constructing an answer|Use odd/even reasoning to build a valid output.	practice	1335B	900	Construct the String
+12. Divisibility & number theory|%, divisors, primes, digit sums.	learn	1176A	800	Divide it!
+12. Divisibility & number theory|%, divisors, primes, digit sums.	practice	749A	800	Bachgold Problem
+12. Divisibility & number theory|%, divisors, primes, digit sums.	practice	1374B	900	Multiply by 2, divide by 6
+12. Divisibility & number theory|%, divisors, primes, digit sums.	practice	1107B	1000	Digital root
+13. Frequency counting|Count occurrences with an array or HashMap.	learn	1144C	1000	Two Shuffled Sequences
+13. Frequency counting|Count occurrences with an array or HashMap.	practice	1360C	1100	Similar Pairs
+13. Frequency counting|Count occurrences with an array or HashMap.	practice	1335C	1100	Two Teams Composing
+14. Two pointers|Two indices moving through sorted data.	learn	381A	800	Sereja and Dima
+14. Two pointers|Two indices moving through sorted data.	practice	1133C	1200	Balanced Team
+14. Two pointers|Two indices moving through sorted data.	practice	1399C	1200	Boats Competition
+14. Two pointers|Two indices moving through sorted data.	practice	1006C	1200	Three Parts of the Array
+15. Game theory (who wins)|Find the pattern: parity of moves, counts.	learn	832A	800	Sasha and Sticks
+15. Game theory (who wins)|Find the pattern: parity of moves, counts.	practice	1373B	900	01 Game
+15. Game theory (who wins)|Find the pattern: parity of moves, counts.	practice	1398B	800	Substring Removal Game
+15. Game theory (who wins)|Find the pattern: parity of moves, counts.	practice	1370C	1400	Number Game
+16. Brackets & stacks|Track balance of ( and ) with a counter or stack.	learn	1374C	1000	Move Brackets
+16. Brackets & stacks|Track balance of ( and ) with a counter or stack.	practice	1214C	1200	Bad Sequence
+16. Brackets & stacks|Track balance of ( and ) with a counter or stack.	practice	1023C	1200	Bracket Subsequence
+17. String patterns & palindromes|Substrings, suffixes, palindromes, rearranging.	learn	1005B	900	Delete from the Left
+17. String patterns & palindromes|Substrings, suffixes, palindromes, rearranging.	practice	1400A	800	String Similarity
+17. String patterns & palindromes|Substrings, suffixes, palindromes, rearranging.	practice	805B	1000	3-palindrome
+17. String patterns & palindromes|Substrings, suffixes, palindromes, rearranging.	practice	1093B	900	Letters Rearranging
+18. Binary search|Search on the answer when a check is monotonic.	learn	1352C	1200	K-th Not Divisible by n
+18. Binary search|Search on the answer when a check is monotonic.	practice	1221C	1200	Perfect Team
+18. Binary search|Search on the answer when a check is monotonic.	practice	1345B	1100	Card Constructions
+19. Grouping consecutive elements|Split an array into blocks of equal sign / value.	learn	1359B	1000	New Theatre Square
+19. Grouping consecutive elements|Split an array into blocks of equal sign / value.	practice	1343C	1200	Alternating Subsequence
+19. Grouping consecutive elements|Split an array into blocks of equal sign / value.	practice	732B	1000	Cormen --- The Best Friend Of a Man

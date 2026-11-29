@@ -43,13 +43,9 @@ def fetch_submissions():
     return data["result"]
 
 
-def problem_names():
-    names = {}
-    with open(os.path.join(ROOT, "problems.tsv")) as f:
-        for line in f:
-            _, pid, _, name = line.rstrip("\n").split("\t")
-            names[pid] = name
-    return names
+def problem_names(all_subs):
+    return {f"{s['problem'].get('contestId')}{s['problem']['index']}": s['problem'].get('name', '?')
+            for s in all_subs}
 
 
 def verdict_text(s):
@@ -97,7 +93,8 @@ def main():
     args = sys.argv[1:]
     if not args:
         sys.exit(__doc__)
-    all_subs, names = fetch_submissions(), problem_names()
+    all_subs = fetch_submissions()
+    names = problem_names(all_subs)
     if args == ["--all"]:
         paths = sorted(glob.glob(os.path.join(ROOT, "src", "P*.java")))
     else:

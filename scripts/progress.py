@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
-"""Tracks progress through the "Simple training for beginners" list
-(https://codeforces.com/blog/entry/82143).
+"""Tracks progress through curriculum.tsv: one problem to learn each concept,
+then 2-3 practice problems on the same idea.
 
-A problem counts as solved when a file whose name contains its ID exists
-under src/ (e.g. src/P231A.java). Run with no args to regenerate README.md;
-run with --next to print the next unsolved problem.
+A problem counts as solved when src/P<id>.java has an Accepted line in its
+Codeforces log (written by scripts/cflog.py). Run with no args to regenerate
+README.md; run with --next to print the next unsolved problem.
 """
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SETS = {"A": "100 Problems A", "B": "100 Problems B", "C": "50 Problems C"}
 
 
 def load():
     rows = []
-    with open(os.path.join(ROOT, "problems.tsv")) as f:
+    with open(os.path.join(ROOT, "curriculum.tsv")) as f:
+        next(f)  # header
         for line in f:
-            s, pid, rating, name = line.rstrip("\n").split("\t")
-            rows.append((s, pid, rating, name))
+            concept, role, pid, rating, name = line.rstrip("\n").split("\t")
+            title, desc = concept.split("|", 1)
+            rows.append(dict(concept=title, desc=desc, role=role, pid=pid, rating=rating, name=name))
     return rows
 
 
 def solved_ids():
-    """A problem is solved when src/P<id>.java has an Accepted line in its Codeforces log."""
     ids = set()
     src = os.path.join(ROOT, "src")
     for fn in os.listdir(src):
@@ -38,64 +38,51 @@ def solved_ids():
 
 
 def url(pid):
-    m = re.match(r"(\d+)(\w+)", pid)
-    return f"https://codeforces.com/problemset/problem/{m.group(1)}/{m.group(2)}"
-
-
-def next_unsolved(rows, done):
-    for i, (s, pid, rating, name) in enumerate(rows):
-        if pid not in done:
-            return s, pid, rating, name
-    return None
+    c, i = re.match(r"(\d+)(\w+)", pid).groups()
+    return f"https://codeforces.com/problemset/problem/{c}/{i}"
 
 
 def write_readme(rows, done):
-    total = len(rows)
-    n = sum(1 for r in rows if r[1] in done)
+    n = sum(1 for r in rows if r["pid"] in done)
     out = [
         "# Codeforces practice",
         "",
-        "Working through [Simple training for beginners](https://codeforces.com/blog/entry/82143)"
-        " — 100 A, 100 B and 50 C problems, rated 800–1500.",
+        "A concept-by-concept path picked from [Simple training for beginners](https://codeforces.com/blog/entry/82143).",
+        "For each concept: solve the **learn** problem first, then the practice problems that use the same idea.",
         "",
-        "## Workflow",
-        "",
-        "Write solutions in `src/P<id>.java`. Each one is submitted to Codeforces first; once Accepted,",
+        "Solutions live in `src/P<id>.java`. Each one is submitted to Codeforces first; once Accepted,",
         "its submission log is added at the top of the file and it is pushed here.",
         "",
-        f"## Progress: {n}/{total}",
-        "",
+        f"## Progress: {n}/{len(rows)}",
     ]
-    nxt = [r for r in rows if r[1] not in done][:3]
-    out += ["### Up next", ""] + [f"- [{pid} — {name}]({url(pid)}) `{rating}`" for _, pid, rating, name in nxt]
-    out += ["", "<details><summary>Full list</summary>", ""]
-    for key, title in SETS.items():
-        part = [r for r in rows if r[0] == key]
-        k = sum(1 for r in part if r[1] in done)
-        out += [f"### {title} ({k}/{len(part)})", ""]
-        for i, (_, pid, rating, name) in enumerate(part, 1):
-            box = "x" if pid in done else " "
-            out.append(f"- [{box}] {i}. [{pid} — {name}]({url(pid)}) `{rating}`")
-        out.append("")
-    out.append("</details>")
+    concept = None
+    for r in rows:
+        if r["concept"] != concept:
+            concept = r["concept"]
+            group = [x for x in rows if x["concept"] == concept]
+            k = sum(1 for x in group if x["pid"] in done)
+            out += ["", f"### {concept} ({k}/{len(group)})", f"_{r['desc']}_", ""]
+        box = "x" if r["pid"] in done else " "
+        tag = "📘 learn" if r["role"] == "learn" else "practice"
+        out.append(f"- [{box}] {tag} — [{r['pid']} {r['name']}]({url(r['pid'])}) `{r['rating']}`")
     out.append("")
     with open(os.path.join(ROOT, "README.md"), "w") as f:
         f.write("\n".join(out))
-    return n, total
+    return n
 
 
 def main():
     rows, done = load(), solved_ids()
-    nxt = next_unsolved(rows, done)
+    nxt = next((r for r in rows if r["pid"] not in done), None)
     if "--next" in sys.argv:
         if nxt:
-            s, pid, rating, name = nxt
-            print(f"{pid} — {name} ({rating}) {url(pid)}")
+            print(f"{nxt['pid']} — {nxt['name']} ({nxt['concept']}) {url(nxt['pid'])}")
         else:
-            print("All 250 done!")
+            print("Curriculum complete!")
         return
-    n, total = write_readme(rows, done)
-    print(f"Solved {n}/{total}.", f"Next: {nxt[1]} — {nxt[3]} {url(nxt[1])}" if nxt else "All done!")
+    n = write_readme(rows, done)
+    print(f"Solved {n}/{len(rows)}.",
+          f"Next: {nxt['pid']} — {nxt['name']} [{nxt['concept']}, {nxt['role']}]" if nxt else "All done!")
 
 
 if __name__ == "__main__":
